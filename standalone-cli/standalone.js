@@ -26,6 +26,11 @@ let localModules = {
   // These are present to allow them to be specified in the PostCSS config file
   autoprefixer: require('autoprefixer'),
   tailwindcss: require('tailwindcss'),
+
+  // webtourismus patch: bundle import and nesting support for custom PostCSS configs
+  'postcss-import': require('postcss-import'),
+  'postcss-nested': require('postcss-nested'),
+  'tailwindcss/nesting': require('tailwindcss/nesting'),
 }
 
 // Swap out the default JITI implementation with one that has the built-in modules above preloaded as "native modules"
