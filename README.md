@@ -1,6 +1,15 @@
-This fork of Tailwind CSS builds a standalone binary CLI of TailwindCSS with postcss-import and postcss-nested bunlded into the single-file executable. It is meant to be used in environments without NodeJS, where a custom postcss.config.js cannot be specified.
+This fork of Tailwind CSS builds a standalone binary CLI of Tailwind CSS v3 with postcss-import, postcss-nested and tailwindcss/nesting bundled into the single-file executable. It is meant to be used in environments without Node.js, where a custom postcss.config.js should load these plugins.
 
-See releases section for downloads.
+The binaries are published as composer package [webtourismus/tailwindcss-cli](https://github.com/webtourismus/tailwindcss-cli).
+
+Build (Node.js >= 20 on the build machine; the binary embeds Node 24 via [@yao-pkg/pkg](https://github.com/yao-pkg/pkg), the maintained fork of `pkg`):
+
+```
+git checkout v3.4.19-import-and-nesting
+npm ci && npm run build
+cd standalone-cli && npm install
+npx pkg . --targets node24-linuxstatic-x64 --compress Brotli --no-bytecode --public-packages "*" --public --output dist/tailwindcss-linux-x64
+```
 
 ------
 
@@ -18,15 +27,14 @@ See releases section for downloads.
   A utility-first CSS framework for rapidly building custom user interfaces.
 </p>
 
-
 <p align="center">
-    <a href="https://github.com/tailwindlabs/tailwindcss/actions"><img src="https://img.shields.io/github/actions/workflow/status/tailwindlabs/tailwindcss/ci-stable.yml?branch=master" alt="Build Status"></a>
+    <a href="https://github.com/tailwindlabs/tailwindcss/actions"><img src="https://img.shields.io/github/actions/workflow/status/tailwindlabs/tailwindcss/ci.yml?branch=main" alt="Build Status"></a>
     <a href="https://www.npmjs.com/package/tailwindcss"><img src="https://img.shields.io/npm/dt/tailwindcss.svg" alt="Total Downloads"></a>
     <a href="https://github.com/tailwindcss/tailwindcss/releases"><img src="https://img.shields.io/npm/v/tailwindcss.svg" alt="Latest Release"></a>
-    <a href="https://github.com/tailwindcss/tailwindcss/blob/master/LICENSE"><img src="https://img.shields.io/npm/l/tailwindcss.svg" alt="License"></a>
+    <a href="https://github.com/tailwindcss/tailwindcss/blob/main/LICENSE"><img src="https://img.shields.io/npm/l/tailwindcss.svg" alt="License"></a>
 </p>
 
-------
+---
 
 ## Documentation
 
@@ -44,4 +52,4 @@ For casual chit-chat with others using the framework:
 
 ## Contributing
 
-If you're interested in contributing to Tailwind CSS, please read our [contributing docs](https://github.com/tailwindcss/tailwindcss/blob/master/.github/CONTRIBUTING.md) **before submitting a pull request**.
+If you're interested in contributing to Tailwind CSS, please read our [contributing docs](https://github.com/tailwindcss/tailwindcss/blob/main/.github/CONTRIBUTING.md) **before submitting a pull request**.
